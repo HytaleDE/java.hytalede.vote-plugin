@@ -5,13 +5,12 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
-import com.hypixel.hytale.server.core.inventory.Inventory;
+import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
@@ -1441,7 +1440,7 @@ public final class VotePlugin extends JavaPlugin {
 	 * @param days      number of days to compute rewards for (1 for in-game vote, N for claim)
 	 * @return merged map of itemId → total amount
 	 */
-	private static Map<String, Integer> computeRewardsForStreak(RewardsFile rf, int apiStreak, int days) {
+	static Map<String, Integer> computeRewardsForStreak(RewardsFile rf, int apiStreak, int days) {
 		Map<String, Integer> out = new HashMap<>();
 		if (rf == null || days <= 0 || apiStreak <= 0) return out;
 
@@ -1494,16 +1493,14 @@ public final class VotePlugin extends JavaPlugin {
 		try {
 			Player player = store.getComponent(ref, Player.getComponentType());
 			if (player == null) return false;
-			Inventory inv = player.getInventory();
-			if (inv == null) return false;
-			ItemContainer all = inv.getCombinedBackpackStorageHotbar();
+			var all = InventoryComponent.getCombined(store, ref, InventoryComponent.BACKPACK_STORAGE_HOTBAR);
 			if (all == null) return false;
 			List<ItemStack> stacks = toItemStackList(itemAmounts);
 			if (stacks.isEmpty()) return true;
 			return all.canAddItemStacks(stacks);
 		} catch (Throwable t) {
-			getLogger().at(Level.WARNING).withCause(t).log("[vote] canFitRewards check failed, allowing by default");
-			return true; // fail open — don't block the vote if the check itself errors
+			getLogger().at(Level.WARNING).withCause(t).log("[vote] Could not check inventory space.");
+			return false;
 		}
 	}
 
@@ -1511,9 +1508,7 @@ public final class VotePlugin extends JavaPlugin {
 		if (itemAmounts == null || itemAmounts.isEmpty()) return 0;
 		Player player = store.getComponent(ref, Player.getComponentType());
 		if (player == null) return 0;
-		Inventory inv = player.getInventory();
-		if (inv == null) return 0;
-		ItemContainer all = inv.getCombinedBackpackStorageHotbar();
+		var all = InventoryComponent.getCombined(store, ref, InventoryComponent.BACKPACK_STORAGE_HOTBAR);
 		if (all == null) return 0;
 
 		int granted = 0;
@@ -1951,33 +1946,24 @@ public final class VotePlugin extends JavaPlugin {
 		// If joinPopupEnabled, we open the UI when auth or claim is needed.
 		final boolean openPopup = cfg.joinPopupEnabled;
 		long delayMs = Math.max(0, cfg.joinPopupDelaySeconds) * 1000L;
-		HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> {
+		var world = store.getExternalData().getWorld();
+		getTaskRegistry().schedule(() -> {
 			try {
-				Ref<EntityStore> liveRef = ref;
-				if (!liveRef.isValid()) return;
-				Store<EntityStore> liveStore = liveRef.getStore();
-				World w = liveStore.getExternalData().getWorld();
-				if (w == null) return;
+				if (!ref.isValid() || ref.getStore() != store) return;
 				CompletableFuture
-						.supplyAsync(() -> callVoteStatusApi(buildStatusEndpoint(config), config, uuid, username), apiExecutor)
+						.supplyAsync(() -> callVoteStatusApi(buildStatusEndpoint(cfg), cfg, uuid, username), apiExecutor)
 						.orTimeout(8, TimeUnit.SECONDS)
-						.whenComplete((result, throwable) -> {
-							w.execute(() -> {
-								try {
-									if (!liveRef.isValid()) return;
-									PlayerRef livePr = liveStore.getComponent(liveRef, PlayerRef.getComponentType());
-									Player livePlayer = liveStore.getComponent(liveRef, Player.getComponentType());
-									if (livePr == null || livePr.getUuid() == null || livePlayer == null) return;
-									// Guard against rare races where the entity changed between ready event and callback.
-									if (!uuid.equals(livePr.getUuid())) return;
-									applyStatusResultOnWorldThread(livePr, liveStore, liveRef, null, result, throwable, openPopup, false);
-								} catch (Throwable ignored) {
-								}
-							});
-						});
-			} catch (Throwable ignored) {
+						.whenCompleteAsync((result, throwable) -> {
+							if (!ref.isValid() || ref.getStore() != store) return;
+							var livePr = store.getComponent(ref, PlayerRef.getComponentType());
+							if (livePr == null || !uuid.equals(livePr.getUuid())) return;
+							if (store.getComponent(ref, Player.getComponentType()) == null) return;
+							applyStatusResultOnWorldThread(livePr, store, ref, null, result, throwable, openPopup, false);
+						}, world);
+			} catch (RuntimeException e) {
+				getLogger().at(Level.WARNING).withCause(e).log("[vote] Could not start the vote status check.");
 			}
-		}, delayMs, TimeUnit.MILLISECONDS);
+		}, delayMs, TimeUnit.MILLISECONDS, world);
 	}
 
 	private void onDisconnect(PlayerDisconnectEvent event) {

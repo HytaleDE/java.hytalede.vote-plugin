@@ -10,6 +10,6 @@
   ],
   "Website": "https://hytalecommunity.de",
   "Main": "de.hytalede.vote.hytale.VotePlugin",
-  "ServerVersion": "~0.5.2",
+  "ServerVersion": "~${hytale.server.version}",
   "IncludesAssetPack": true
 }

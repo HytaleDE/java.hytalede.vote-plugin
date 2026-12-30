@@ -21,7 +21,7 @@ public final class VotePage extends InteractiveCustomUIPage<VotePage.ViewData> {
 	private static final String UI_DOCUMENT = "Pages/HytaleDE_VoteServer.ui";
 
 	private static final BuilderCodec<ViewData> CODEC = BuilderCodec.builder(ViewData.class, ViewData::new)
-			.addField(new KeyedCodec<>("Action", Codec.STRING), (d, v) -> d.action = v, d -> d.action)
+			.append(new KeyedCodec<>("Action", Codec.STRING), (d, v) -> d.action = v, d -> d.action).add()
 			.build();
 
 	private final VotePlugin plugin;
