@@ -1,0 +1,92 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {
+  Background: #000000(0.0);
+
+  $C.@Container {
+    Anchor: (Width: 520, Height: 460);
+
+    #Title {
+      Group {
+        LayoutMode: Left;
+        Label #WindowTitle {
+          Text: "Bestenliste";
+          Style: (
+            FontSize: 22,
+            RenderBold: true,
+            TextColor: #ffffff(0.95),
+            HorizontalAlignment: Center,
+            Wrap: false
+          );
+          Anchor: (Vertical: 0);
+          FlexWeight: 1;
+        }
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Left: 14, Right: 14, Top: 10, Bottom: 8);
+
+      Label #LbInfoLabel {
+        Text: "";
+        Style: (FontSize: 13, TextColor: #ffffff(0.75));
+        Anchor: (Bottom: 6, Width: 492);
+      }
+
+      Group #LeaderboardList {
+        Background: #000000(0.12);
+        Padding: (Left: 6, Right: 6, Top: 6, Bottom: 6);
+        LayoutMode: Top;
+        Anchor: (Width: 492, Height: 338);
+
+        Group #LbHeader {
+          LayoutMode: Left;
+          Anchor: (Width: 480, Height: 28);
+          Label #LbHeaderRank {
+            Text: "Rang";
+            Style: (FontSize: 13, RenderBold: true, TextColor: #ffffff(0.90));
+            Anchor: (Width: 60, Vertical: 0);
+          }
+          Label #LbHeaderName {
+            Text: "Spieler";
+            Style: (FontSize: 13, RenderBold: true, TextColor: #ffffff(0.90));
+            Anchor: (Width: 300, Vertical: 0);
+          }
+          Label #LbHeaderVotes {
+            Text: "Votes";
+            Style: (FontSize: 13, RenderBold: true, TextColor: #ffffff(0.90), HorizontalAlignment: End);
+            Anchor: (Width: 120, Vertical: 0);
+          }
+        }
+
+        Group #LbRow1 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb1Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb1Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb1Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow2 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb2Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb2Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb2Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow3 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb3Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb3Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb3Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow4 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb4Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb4Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb4Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow5 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb5Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb5Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb5Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow6 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb6Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb6Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb6Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow7 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb7Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb7Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb7Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow8 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb8Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb8Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb8Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow9 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb9Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb9Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb9Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+        Group #LbRow10 { LayoutMode: Left; Anchor: (Width: 480, Height: 30); Label #Lb10Rank { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 60, Vertical: 0); } Label #Lb10Name { Text: "-"; Style: (FontSize: 13, TextColor: #ffffff(0.85)); Anchor: (Width: 300, Vertical: 0); } Label #Lb10Votes { Text: ""; Style: (FontSize: 13, TextColor: #ffffff(0.85), HorizontalAlignment: End); Anchor: (Width: 120, Vertical: 0); } }
+      }
+
+      Group #BackButtons {
+        Anchor: (Top: 6, Width: 492);
+        LayoutMode: Right;
+
+        TextButton #BackButton {
+          Text: "Zurück";
+          Padding: (Left: 20, Right: 20, Top: 8, Bottom: 8);
+          Overscroll: false;
+          Background: (...$C.@InputBoxBackground, Color: #5cbcd6(0.85));
+          Style: TextButtonStyle(
+            Default: (LabelStyle: (FontSize: 16, RenderBold: true, TextColor: #ffffff(0.95))),
+            Sounds: $C.@ButtonSounds
+          );
+        }
+      }
+    }
+  }
+}

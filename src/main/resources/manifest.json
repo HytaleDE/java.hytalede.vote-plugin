@@ -1,0 +1,15 @@
+{
+  "Group": "HytaleDE",
+  "Name": "Vote",
+  "Version": "${project.version}",
+  "Description": "Ingame voting + daily/milestone rewards via api.hytl.de.",
+  "Authors": [
+    {
+      "Name": "HytaleDE"
+    }
+  ],
+  "Website": "https://hytalecommunity.de",
+  "Main": "de.hytalede.vote.hytale.VotePlugin",
+  "ServerVersion": "~0.5.2",
+  "IncludesAssetPack": true
+}

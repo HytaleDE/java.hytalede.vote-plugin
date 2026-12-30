@@ -1,0 +1,19 @@
+/target/
+*.jar
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Local server files
+/mods/
+/config.json
+/rewards.json
+state.json
+.env
+.env.*

@@ -1,0 +1,282 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {
+  // Keep overlay behavior (input routing), but remove screen dim.
+  Background: #000000(0.0);
+
+  Group #Root {
+    LayoutMode: Top;
+    Anchor: (Width: 520, Height: 340);
+
+    $C.@Container {
+      Anchor: (Width: 520, Height: 270);
+
+    #Title {
+      Group {
+        LayoutMode: Left;
+        Label #WindowTitle {
+          Text: "Vote";
+          Style: (
+            FontSize: 22,
+            RenderBold: true,
+            TextColor: #ffffff(0.95),
+            HorizontalAlignment: Center,
+            Wrap: false
+          );
+          Anchor: (Vertical: 0);
+          FlexWeight: 1;
+        }
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Left: 14, Right: 14, Top: 12, Bottom: 8);
+
+      Group #InfoBox {
+        LayoutMode: Top;
+        Background: $C.@InputBoxBackground;
+        Padding: (Left: 14, Right: 14, Top: 12, Bottom: 12);
+
+        Label #BlockNameLabel {
+          Text: "";
+          Style: (
+            RenderBold: true,
+            FontSize: 14,
+            TextColor: #ffffff(0.95),
+            Wrap: true
+          );
+          Anchor: (Width: 460);
+        }
+
+        Label #StatusLabel {
+          Text: "";
+          Style: (
+            FontSize: 14,
+            TextColor: #ffffff(0.90),
+            Wrap: true,
+            HorizontalAlignment: Start
+          );
+          Anchor: (Top: 6, Width: 460);
+        }
+
+        Label #RpmLabel {
+          // re-used id naming convention: shows "RPM: x" here it's "Votes: x"
+          Text: "";
+          Style: (
+            RenderBold: true,
+            FontSize: 14,
+            TextColor: #ffffff(0.90)
+          );
+          Anchor: (Top: 6, Width: 460);
+        }
+
+        Group #AuthBox {
+          LayoutMode: Top;
+          Anchor: (Top: 8, Width: 460);
+          Visible: false;
+
+          Label #AuthTitleLabel {
+            Text: "Authentifizierung erforderlich";
+            Style: (FontSize: 15, RenderBold: true, TextColor: #ffffff(0.90));
+            Anchor: (Bottom: 4);
+          }
+
+          Label #AuthHintLabel {
+            Text: "";
+            Style: (FontSize: 13, TextColor: #ffffff(0.80), Wrap: true);
+            Anchor: (Bottom: 8, Width: 460);
+          }
+
+          Group #AuthUrlBox {
+            Background: #000000(0.18);
+            Padding: (Left: 14, Right: 14, Top: 10, Bottom: 10);
+            Anchor: (Top: 16, Width: 460);
+
+            Label #AuthUrlLabel {
+              Text: "";
+              Style: (FontSize: 20, RenderBold: true, TextColor: #ffffff(0.98), Wrap: true, HorizontalAlignment: Center);
+              Anchor: (Width: 432);
+            }
+          }
+        }
+
+        Group #DailyRewards {
+          Anchor: (Top: 6, Width: 460);
+          LayoutMode: Top;
+
+          Label #DailyRewardsLabel {
+            Text: "Heutige Belohnungen";
+            Style: (
+              RenderBold: true,
+              FontSize: 14,
+              TextColor: #ffffff(0.85)
+            );
+            Anchor: (Top: 6, Bottom: 6, Width: 460);
+            Visible: true;
+          }
+
+          // Reward slots (8 identical inventory-style slots)
+          // Gold milestone border = #RewardSlotXGold overlay (Visible toggled by Java)
+          // NEVER change .Background dynamically — Hytale breaks the rendering.
+          Group #RewardSlots {
+            Anchor: (Width: 460, Height: 64);
+            LayoutMode: Left;
+
+            Group #RewardSlot1 {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 3);
+              Background: #000000(0.18);
+              Visible: true;
+              Label #RewardSlot1Gold { Text: ""; Background: #ffc800(0.55); Anchor: (Width: 54, Height: 54); Visible: false; }
+              ItemIcon #RewardSlot1Icon { Anchor: (Width: 48, Height: 48); Visible: true; }
+              Label #RewardSlot1Qty { Text: ""; Style: (FontSize: 11, RenderBold: true, TextColor: #ffffff(0.95), HorizontalAlignment: End, VerticalAlignment: End); Anchor: (Width: 50, Height: 50); }
+            }
+            Label { Text: ""; Anchor: (Width: 4); }
+
+            Group #RewardSlot2 {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 3);
+              Background: #000000(0.18);
+              Visible: true;
+              Label #RewardSlot2Gold { Text: ""; Background: #ffc800(0.55); Anchor: (Width: 54, Height: 54); Visible: false; }
+              ItemIcon #RewardSlot2Icon { Anchor: (Width: 48, Height: 48); Visible: true; }
+              Label #RewardSlot2Qty { Text: ""; Style: (FontSize: 11, RenderBold: true, TextColor: #ffffff(0.95), HorizontalAlignment: End, VerticalAlignment: End); Anchor: (Width: 50, Height: 50); }
+            }
+            Label { Text: ""; Anchor: (Width: 4); }
+
+            Group #RewardSlot3 {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 3);
+              Background: #000000(0.18);
+              Visible: true;
+              Label #RewardSlot3Gold { Text: ""; Background: #ffc800(0.55); Anchor: (Width: 54, Height: 54); Visible: false; }
+              ItemIcon #RewardSlot3Icon { Anchor: (Width: 48, Height: 48); Visible: true; }
+              Label #RewardSlot3Qty { Text: ""; Style: (FontSize: 11, RenderBold: true, TextColor: #ffffff(0.95), HorizontalAlignment: End, VerticalAlignment: End); Anchor: (Width: 50, Height: 50); }
+            }
+            Label { Text: ""; Anchor: (Width: 4); }
+
+            Group #RewardSlot4 {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 3);
+              Background: #000000(0.18);
+              Visible: true;
+              Label #RewardSlot4Gold { Text: ""; Background: #ffc800(0.55); Anchor: (Width: 54, Height: 54); Visible: false; }
+              ItemIcon #RewardSlot4Icon { Anchor: (Width: 48, Height: 48); Visible: true; }
+              Label #RewardSlot4Qty { Text: ""; Style: (FontSize: 11, RenderBold: true, TextColor: #ffffff(0.95), HorizontalAlignment: End, VerticalAlignment: End); Anchor: (Width: 50, Height: 50); }
+            }
+            Label { Text: ""; Anchor: (Width: 4); }
+
+            Group #RewardSlot5 {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 3);
+              Background: #000000(0.18);
+              Visible: true;
+              Label #RewardSlot5Gold { Text: ""; Background: #ffc800(0.55); Anchor: (Width: 54, Height: 54); Visible: false; }
+              ItemIcon #RewardSlot5Icon { Anchor: (Width: 48, Height: 48); Visible: true; }
+              Label #RewardSlot5Qty { Text: ""; Style: (FontSize: 11, RenderBold: true, TextColor: #ffffff(0.95), HorizontalAlignment: End, VerticalAlignment: End); Anchor: (Width: 50, Height: 50); }
+            }
+            Label { Text: ""; Anchor: (Width: 4); }
+
+            Group #RewardSlot6 {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 3);
+              Background: #000000(0.18);
+              Visible: true;
+              Label #RewardSlot6Gold { Text: ""; Background: #ffc800(0.55); Anchor: (Width: 54, Height: 54); Visible: false; }
+              ItemIcon #RewardSlot6Icon { Anchor: (Width: 48, Height: 48); Visible: true; }
+              Label #RewardSlot6Qty { Text: ""; Style: (FontSize: 11, RenderBold: true, TextColor: #ffffff(0.95), HorizontalAlignment: End, VerticalAlignment: End); Anchor: (Width: 50, Height: 50); }
+            }
+            Label { Text: ""; Anchor: (Width: 4); }
+
+            Group #RewardSlot7 {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 3);
+              Background: #000000(0.18);
+              Visible: true;
+              Label #RewardSlot7Gold { Text: ""; Background: #ffc800(0.55); Anchor: (Width: 54, Height: 54); Visible: false; }
+              ItemIcon #RewardSlot7Icon { Anchor: (Width: 48, Height: 48); Visible: true; }
+              Label #RewardSlot7Qty { Text: ""; Style: (FontSize: 11, RenderBold: true, TextColor: #ffffff(0.95), HorizontalAlignment: End, VerticalAlignment: End); Anchor: (Width: 50, Height: 50); }
+            }
+            Label { Text: ""; Anchor: (Width: 4); }
+
+            Group #RewardSlot8 {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 3);
+              Background: #000000(0.18);
+              Visible: true;
+              Label #RewardSlot8Gold { Text: ""; Background: #ffc800(0.55); Anchor: (Width: 54, Height: 54); Visible: false; }
+              ItemIcon #RewardSlot8Icon { Anchor: (Width: 48, Height: 48); Visible: true; }
+              Label #RewardSlot8Qty { Text: ""; Style: (FontSize: 11, RenderBold: true, TextColor: #ffffff(0.95), HorizontalAlignment: End, VerticalAlignment: End); Anchor: (Width: 50, Height: 50); }
+            }
+          }
+        }
+      }
+
+      Group #Hint {
+        Anchor: (Top: 0, Width: 500);
+        LayoutMode: Left;
+        Padding: (Top: 16, Left: 8);
+
+        Label #HintLabel {
+          Text: "";
+          Style: (
+            FontSize: 14,
+            TextColor: #ffffff(0.75)
+          );
+          Anchor: (Vertical: 0);
+        }
+      }
+
+      Group #Buttons {
+        Anchor: (Top: -26, Width: 494);
+        LayoutMode: Right;
+
+        TextButton #CheckButton {
+          Text: "Für Server abstimmen";
+          Padding: (Left: 16, Right: 16, Top: 8, Bottom: 8);
+          Overscroll: false;
+          Background: (...$C.@InputBoxBackground, Color: #5cbcd6(0.85));
+          Style: TextButtonStyle(
+            Default: (LabelStyle: (FontSize: 16, RenderBold: true, TextColor: #ffffff(0.95))),
+            Sounds: $C.@ButtonSounds
+          );
+        }
+      }
+
+    }
+    }
+
+    // Outside the vote window, directly below, split 50/50.
+    Group #BottomButtons {
+      Anchor: (Top: 6, Width: 520);
+      LayoutMode: Left;
+
+      TextButton #RewardsButton {
+        Text: "Belohnungen";
+        Anchor: (Width: 255);
+        Padding: (Left: 16, Right: 16, Top: 10, Bottom: 10);
+        Overscroll: false;
+        Background: (...$C.@InputBoxBackground);
+        Style: TextButtonStyle(
+          Default: (LabelStyle: (FontSize: 14, RenderBold: true, TextColor: #ffffff(0.85))),
+          Sounds: $C.@ButtonSounds
+        );
+      }
+
+      Label { Text: ""; Anchor: (Width: 10); }
+
+      TextButton #LeaderboardButton {
+        Text: "Bestenliste";
+        Anchor: (Width: 255);
+        Padding: (Left: 16, Right: 16, Top: 10, Bottom: 10);
+        Overscroll: false;
+        Background: (...$C.@InputBoxBackground);
+        Style: TextButtonStyle(
+          Default: (LabelStyle: (FontSize: 14, RenderBold: true, TextColor: #ffffff(0.85))),
+          Sounds: $C.@ButtonSounds
+        );
+      }
+    }
+  }
+}

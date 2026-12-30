@@ -1,0 +1,175 @@
+{
+  "defaultStackSize": 99,
+  "stackSizes": {
+    "Ore_Copper": 25,
+    "Ore_Iron": 25,
+    "Ore_Silver": 25,
+    "Ore_Gold": 25
+  },
+  "daily": [
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 6 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 8 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 10 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 10 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 4 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 12 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 6 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 12 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 8 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 14 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 10 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 14 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 10 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 4 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 16 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 12 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 6 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 16 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 12 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 8 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 18 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 14 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 8 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 18 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 14 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 10 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 20 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 16 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 10 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 20 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 16 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 12 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 20 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 16 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 12 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 4 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 22 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 18 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 14 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 6 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 22 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 18 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 14 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 8 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 24 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 20 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 16 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 8 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 24 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 20 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 16 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 10 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 26 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 22 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 18 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 12 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 26 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 22 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 18 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 14 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 28 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 24 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 20 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 16 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 28 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 24 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 20 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 18 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 30 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 26 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 22 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 20 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 30 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 26 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 24 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 22 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 32 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 28 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 24 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 24 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 50 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 25 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 25 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 25 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 50 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 50 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 25 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 25 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 25 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 50 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 50 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 25 }
+    ],
+    [
+      { "type": "item", "itemId": "Ore_Copper", "amount": 25 },
+      { "type": "item", "itemId": "Ore_Iron", "amount": 25 },
+      { "type": "item", "itemId": "Ore_Silver", "amount": 50 },
+      { "type": "item", "itemId": "Ore_Gold", "amount": 50 }
+    ]
+  ],
+  "milestones": [
+    {
+      "minVotes": 10,
+      "rewards": [
+        { "type": "item", "itemId": "Ore_Gold", "amount": 50 }
+      ]
+    }
+  ]
+}

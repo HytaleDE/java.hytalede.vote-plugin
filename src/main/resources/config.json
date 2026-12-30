@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://api.hytl.de/api/v1/",
+  "bearerToken": "REPLACE_WITH_TOKEN",
+  "vanityUrl": "myserver123",
+  "command": "vote",
+  "voteCooldownSeconds": 86400,
+  "joinPopupEnabled": true,
+  "joinPopupDelaySeconds": 4,
+  "streakEnabled": true
+}
